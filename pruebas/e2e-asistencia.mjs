@@ -257,7 +257,14 @@ try {
         prueba('el selector no se sale de la pantalla', barra.seSale, false);
         prueba('no hay scroll horizontal', barra.scrollHorizontal, false);
 
-        /* Cambiar de sistema y comprobar que de verdad cambia. */
+        /* La barra forzada no basta sin un perfil autorizado. */
+        await pag.click('#selectorSistema [data-sistema="asistencia"]');
+        prueba('sin perfil de administrador no abre Asistencia',
+            await pag.$eval('#vistaAsistencia', e => e.hidden), true);
+
+        /* Simula el perfil solo en esta página de prueba. El cliente sigue
+           anónimo para comprobar que la base rechaza las consultas reales. */
+        await pag.evaluate(() => { window.FARMACIA_PERFIL = { rol: 'admin' }; });
         await pag.click('#selectorSistema [data-sistema="asistencia"]');
         await new Promise(r => setTimeout(r, 1500));
         const tras = await pag.evaluate(() => ({
