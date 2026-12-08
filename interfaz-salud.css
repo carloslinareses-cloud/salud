@@ -1,0 +1,78 @@
+@media screen {
+  [data-panel-municipal="salud"] {
+    --salud-acento: #9e3c21;
+    --salud-acento-texto: #fff;
+    --salud-resalte: #793019;
+    --salud-suave: #fff0e7;
+    --salud-borde: #eccbb9;
+    --salud-foco: #a8401b;
+  }
+
+  :root[data-theme="dark"] [data-panel-municipal="salud"] {
+    --salud-acento: #f0a475;
+    --salud-acento-texto: #2d180f;
+    --salud-resalte: #ffc6a3;
+    --salud-suave: #35231f;
+    --salud-borde: #805240;
+    --salud-foco: #ffc6a3;
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) > .tarjeta {
+    background: linear-gradient(120deg, var(--salud-suave), var(--card) 76%);
+    border-color: var(--salud-borde);
+    border-radius: 20px;
+    padding: clamp(16px, 2.8vw, 28px);
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) > .tarjeta h1 {
+    line-height: 1.19;
+    text-wrap: balance;
+  }
+
+  [data-panel-municipal="salud"] #accesoLotesFarmacia {
+    margin-block: 14px 10px;
+  }
+
+  [data-panel-municipal="salud"] #btnBuscarLoteFarmacia {
+    color: var(--salud-resalte);
+    background: var(--card);
+    border: 1px solid var(--salud-borde);
+    border-radius: 12px;
+  }
+
+  [data-panel-municipal="salud"] #btnBuscarLoteFarmacia:is(:hover, [aria-expanded="true"]) {
+    background: var(--salud-suave);
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) .areas button {
+    border-radius: 14px;
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) .areas button.on {
+    background: var(--salud-acento);
+    border-color: var(--salud-acento);
+    color: var(--salud-acento-texto);
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) .conmuta button.on {
+    background: var(--salud-suave);
+    color: var(--salud-resalte);
+    box-shadow: inset 0 0 0 1px var(--salud-borde);
+  }
+
+  [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) :focus-visible {
+    outline: 2px solid var(--salud-foco);
+    outline-offset: 2px;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-panel-municipal="salud"] {
+    --salud-acento: #f0a475;
+    --salud-acento-texto: #2d180f;
+    --salud-resalte: #ffc6a3;
+    --salud-suave: #35231f;
+    --salud-borde: #805240;
+    --salud-foco: #ffc6a3;
+  }
+}
