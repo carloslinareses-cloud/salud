@@ -1,24 +1,19 @@
 @media screen {
   [data-panel-municipal="salud"] {
-    --salud-acento: #9e3c21;
+    --salud-acento: var(--municipal-acento, #29645c);
     --salud-acento-texto: #fff;
-    --salud-resalte: #793019;
-    --salud-suave: #fff0e7;
-    --salud-borde: #eccbb9;
-    --salud-foco: #a8401b;
+    --salud-resalte: var(--municipal-acento-hover, #204e48);
+    --salud-suave: var(--municipal-suave, #e1eee9);
+    --salud-borde: var(--municipal-borde, #d7e1dd);
+    --salud-foco: var(--municipal-foco, #357d71);
   }
 
-  :root[data-theme="dark"] [data-panel-municipal="salud"] {
-    --salud-acento: #f0a475;
-    --salud-acento-texto: #2d180f;
-    --salud-resalte: #ffc6a3;
-    --salud-suave: #35231f;
-    --salud-borde: #805240;
-    --salud-foco: #ffc6a3;
+  [data-panel-municipal="salud"]:has(#vistaPanel:not([hidden]), #vistaAsistencia:not([hidden])) .top {
+    background: var(--municipal-marino, #263d4b);
   }
 
   [data-panel-municipal="salud"] :is(#vistaPanel, #vistaAsistencia) > .tarjeta {
-    background: linear-gradient(120deg, var(--salud-suave), var(--card) 76%);
+    background: var(--salud-suave);
     border-color: var(--salud-borde);
     border-radius: 20px;
     padding: clamp(16px, 2.8vw, 28px);
@@ -68,11 +63,22 @@
 
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) [data-panel-municipal="salud"] {
-    --salud-acento: #f0a475;
-    --salud-acento-texto: #2d180f;
-    --salud-resalte: #ffc6a3;
-    --salud-suave: #35231f;
-    --salud-borde: #805240;
-    --salud-foco: #ffc6a3;
+    --salud-acento: #a4d2c2;
+    --salud-acento-texto: #16322d;
+    --salud-resalte: #b5e0d1;
+    --salud-suave: #223b38;
+    --salud-borde: #45635e;
+    --salud-foco: #b5e0d1;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] [data-panel-municipal="salud"] {
+    --salud-acento: #a4d2c2;
+    --salud-acento-texto: #16322d;
+    --salud-resalte: #b5e0d1;
+    --salud-suave: #223b38;
+    --salud-borde: #45635e;
+    --salud-foco: #b5e0d1;
   }
 }
