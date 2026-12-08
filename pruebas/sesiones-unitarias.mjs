@@ -18,6 +18,17 @@ const duplicada=entorno(almacen({...a.win.sessionStorage.datos})),ad=duplicada.q
 const legado=entorno();legado.win.localStorage.setItem('sb-prueba-auth-token','sesión-anterior');legado.qa.preparar();assert.equal(legado.win.localStorage.getItem('sb-prueba-auth-token'),null);
 const bloqueado=entorno();Object.defineProperty(bloqueado.win,'sessionStorage',{get(){throw Error('bloqueado');}});const am=bloqueado.qa.preparar();am.storage.setItem(am.storageKey,'solo-en-memoria');assert.equal(am.storage.getItem(am.storageKey),'solo-en-memoria');
 function cliente(id,perfil){return {auth:{getUser:async()=>({data:{user:{id}}}),signOut:async o=>{cliente.ultimaSalida=o;return{};}},from(){return {select(){return this;},eq(){return this;},single:async()=>({data:perfil})};}};}
+const sinSesion={auth:{getUser:async()=>({error:{name:'AuthSessionMissingError',message:'Auth session missing!'}})}};
+const nueva=entorno();nueva.qa.configurar(sinSesion);
+nueva.nodo('errorAcceso').hidden=true;nueva.nodo('clave').value='autocompletada';
+await nueva.qa.cargar();
+assert.equal(nueva.nodo('errorAcceso').hidden,true);
+assert.equal(nueva.nodo('clave').value,'autocompletada');
+const vencida=entorno(almacen({farmacia_sesion_pestana_v1:'sesión de prueba invalidada'}));
+vencida.qa.configurar(sinSesion);await vencida.qa.cargar();
+assert.equal(vencida.win.sessionStorage.getItem('farmacia_sesion_pestana_v1'),null);
+assert.equal(vencida.nodo('vistaAcceso').hidden,false);
+assert.match(vencida.nodo('errorAcceso').textContent,/Vuelve a entrar/);
 for(const rol of ['admin','inventario','despacho']){const e=entorno();e.qa.configurar(cliente(rol,{rol,activo:true,nombre:rol}));await e.qa.cargar();assert.equal(e.qa.montajes[0].rol,rol);}
 for(const perfil of [{rol:'inventario',activo:false},{rol:'admin',activo:null},{rol:'desconocido',activo:true},null]){const e=entorno();e.qa.configurar(cliente('x',perfil));await e.qa.cargar();assert.equal(e.qa.montajes.length,0);assert.equal(cliente.ultimaSalida.scope,'local');}
 let devolverPerfil;const carrera=entorno(),viejo=cliente('anterior',{rol:'admin',activo:true});viejo.from=()=>({select(){return this;},eq(){return this;},single:()=>new Promise(r=>{devolverPerfil=r;})});

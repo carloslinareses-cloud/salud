@@ -168,9 +168,19 @@
   function cargarSesion() {
     if (!sb) return Promise.resolve();
     var revision = ++revisionSesion;
+    var habiaSesion = Boolean(identidadMostrada || almacenamientoSesion.storage.getItem(almacenamientoSesion.storageKey));
     return sb.auth.getUser().then(function (r) {
       if (revision !== revisionSesion) return;
       var u = r && r.data ? r.data.user : null;
+      if (r && r.error && (r.error.name === 'AuthSessionMissingError' ||
+          ['session_not_found', 'refresh_token_not_found', 'refresh_token_already_used'].includes(r.error.code))) {
+        if (habiaSesion) {
+          almacenamientoSesion.limpiar();
+          limpiarVistaSesion();
+          mostrarError('Tu sesión ya no está activa. Vuelve a entrar.');
+        }
+        return;
+      }
       if (r && r.error) throw r.error;
       if (!u) { limpiarVistaSesion(); return; }
       return sb.from('perfiles').select('nombre, rol, activo, debe_cambiar_clave, opciones_inventario').eq('id', u.id).single()
